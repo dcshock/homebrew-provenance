@@ -14,11 +14,17 @@ class ProvenancedAT1272 < Formula
     ENV["VERSION"] = "1.27.2"
     ENV["WITH_LEDGER"] = "false"
 
+    system "go", "mod", "vendor"
     system "make", "build"
 
+    libwasmvm = "vendor/github.com/CosmWasm/wasmvm/v2/internal/api/libwasmvm.dylib"
+    lib.install libwasmvm
+    system "install_name_tool", "-id", (lib/"libwasmvm.dylib"), (lib/"libwasmvm.dylib")
+
     bin.install "build/provenanced"
+    system "install_name_tool", "-add_rpath", lib, (bin/"provenanced")
   end
-  
+
   test do
     assert_match "provenanced version",
       shell_output("#{bin}/provenanced version 2>&1")
