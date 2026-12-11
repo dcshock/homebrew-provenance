@@ -18,18 +18,17 @@ class Provenanced < Formula
     system "make", "build"
 
     wasmvm = buildpath/"vendor/github.com/CosmWasm/wasmvm/v3/internal/api"
-    if OS.mac?
-      lib.install wasmvm/"libwasmvm.dylib"
-      system "install_name_tool", "-id", lib/"libwasmvm.dylib", lib/"libwasmvm.dylib"
-
-      bin.install "build/provenanced"
-      system "install_name_tool", "-add_rpath", lib, bin/"provenanced"
+    # Upstream uses @loader_path on macOS and $ORIGIN on Linux.
+    # Keep the shared library beside the executable, as in upstream releases.
+    library = if OS.mac?
+      "libwasmvm.dylib"
+    elsif Hardware::CPU.arm?
+      "libwasmvm.aarch64.so"
     else
-      # Upstream links with $ORIGIN, so the shared library lives beside the executable.
-      arch = Hardware::CPU.arm? ? "aarch64" : "x86_64"
-      libexec.install "build/provenanced", wasmvm/"libwasmvm.#{arch}.so"
-      bin.install_symlink libexec/"provenanced"
+      "libwasmvm.x86_64.so"
     end
+    libexec.install "build/provenanced", wasmvm/library
+    bin.install_symlink libexec/"provenanced"
   end
 
   test do
