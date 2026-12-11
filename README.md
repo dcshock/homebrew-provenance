@@ -57,7 +57,7 @@ brew install provenanced
 
 ## What Happens During Installation
 
-1. Downloads the Provenance source archive (v1.27.2)
+1. Downloads the Provenance source archive for the formula's current version
 2. Verifies the SHA-256 checksum
 3. Creates an isolated build sandbox
 4. Executes `make build`
@@ -70,10 +70,10 @@ brew install provenanced
 
 ```
 ==> Fetching downloads for: provenanced
-✔︎ Formula provenanced (1.27.2) Verified 4.8MB/4.8MB
+✔︎ Formula provenanced (1.31.0) Verified
 ==> Installing provenanced from dcshock/provenance
 ==> make build
-🍺  /opt/homebrew/Cellar/provenanced/1.27.2: 7 files, 115.2MB, built in 24 seconds
+🍺  /opt/homebrew/Cellar/provenanced/1.31.0
 ```
 
 ---
@@ -104,7 +104,7 @@ Expected path:
 |------|----------|
 | Formula | `/opt/homebrew/Library/Taps/dcshock/homebrew-provenance/Formula/provenanced.rb` |
 | Binary | `/opt/homebrew/bin/provenanced` |
-| Cellar | `/opt/homebrew/Cellar/provenanced/1.27.2/` |
+| Cellar | `/opt/homebrew/Cellar/provenanced/1.31.0/` |
 | Build dir | `/var/tmp/provenanced-*` |
 
 ---
