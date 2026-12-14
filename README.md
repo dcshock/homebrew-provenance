@@ -70,10 +70,10 @@ brew install provenanced
 
 ```
 ==> Fetching downloads for: provenanced
-✔︎ Formula provenanced (1.31.0) Verified
+✔︎ Formula provenanced (1.32.1) Verified
 ==> Installing provenanced from dcshock/provenance
 ==> make build
-🍺  /opt/homebrew/Cellar/provenanced/1.31.0
+🍺  /opt/homebrew/Cellar/provenanced/1.32.1
 ```
 
 ---
@@ -104,7 +104,7 @@ Expected path:
 |------|----------|
 | Formula | `/opt/homebrew/Library/Taps/dcshock/homebrew-provenance/Formula/provenanced.rb` |
 | Binary | `/opt/homebrew/bin/provenanced` |
-| Cellar | `/opt/homebrew/Cellar/provenanced/1.31.0/` |
+| Cellar | `/opt/homebrew/Cellar/provenanced/1.32.1/` |
 | Build dir | `/var/tmp/provenanced-*` |
 
 ---
