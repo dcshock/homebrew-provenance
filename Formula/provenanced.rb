@@ -3,12 +3,12 @@
 class Provenanced < Formula
   desc "Provenance Blockchain CLI (provenanced)"
   homepage "https://github.com/provenance-io/provenance"
-  url "https://github.com/provenance-io/provenance/archive/refs/tags/v1.31.0.tar.gz"
-  sha256 "ad3772a09077fa2f2485b8e0939cd9c532a8657cb8b271f1ed8fcaf28d29d11b"
+  url "https://github.com/provenance-io/provenance/archive/refs/tags/v1.32.1.tar.gz"
+  sha256 "a49b69b750ecb3b06bafd834b2801f2c9c63992e2283e2ea66e7aeb7e914b252"
   license "Apache-2.0"
   head "https://github.com/provenance-io/provenance.git", branch: "main"
 
-  depends_on "go@1.25" => :build
+  depends_on "go@1.27" => :build
 
   def install
     ENV["VERSION"] = version.to_s
